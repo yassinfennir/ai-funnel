@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Let's See If We're a Good Fit | El Fennir AI Agency</title>
+<meta name="description" content="Answer 4 quick questions and get a personalized AI recommendation for your business.">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{--blue:#3b82f6;--blue-dark:#2563eb;--blue-glow:rgba(59,130,246,.15);--bg:#0a0a0f;--bg2:#111118;--bg3:#1a1a24;--text:#e4e4e7;--text-dim:#9ca3af;--border:#2a2a3a;--radius:12px;--max:680px;--green:#22c55e}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;min-height:100vh;display:flex;flex-direction:column}
+
+/* HEADER */
+.header{padding:20px 24px;text-align:center;border-bottom:1px solid var(--border)}
+.header a{color:var(--text-dim);font-size:.85rem;text-decoration:none}
+.header a:hover{color:var(--blue)}
+
+/* PROGRESS */
+.progress-wrap{max-width:var(--max);margin:40px auto 0;padding:0 24px;width:100%}
+.progress-bar{height:6px;background:var(--bg3);border-radius:50px;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--blue),#818cf8);border-radius:50px;transition:width .5s ease;width:25%}
+.step-label{text-align:center;margin-top:10px;font-size:.85rem;color:var(--text-dim)}
+
+/* CARD */
+.card{max-width:var(--max);margin:32px auto;padding:0 24px;width:100%;flex:1}
+.card-inner{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:48px 40px;text-align:center;min-height:380px;display:flex;flex-direction:column;justify-content:center;transition:opacity .3s ease}
+.card-inner.fade-out{opacity:0;transform:translateY(10px)}
+.card-inner.fade-in{opacity:1;transform:translateY(0)}
+.card-inner h2{font-size:1.6rem;font-weight:800;margin-bottom:8px}
+.card-inner p{color:var(--text-dim);margin-bottom:32px;font-size:1rem}
+
+/* OPTIONS */
+.options{display:flex;flex-direction:column;gap:12px;max-width:420px;margin:0 auto}
+.option-btn{padding:16px 24px;background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);color:var(--text);font-size:1rem;cursor:pointer;transition:all .2s;text-align:left;display:flex;align-items:center;gap:12px}
+.option-btn:hover{border-color:var(--blue);background:var(--blue-glow);transform:translateX(4px)}
+.option-btn.selected{border-color:var(--blue);background:var(--blue-glow)}
+.option-dot{width:20px;height:20px;border-radius:50%;border:2px solid var(--border);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.option-btn:hover .option-dot,.option-btn.selected .option-dot{border-color:var(--blue)}
+.option-btn.selected .option-dot::after{content:'';width:10px;height:10px;border-radius:50%;background:var(--blue)}
+
+/* RESULT */
+.result{display:none;text-align:center}
+.result.show{display:block}
+.result-badge{display:inline-block;padding:8px 20px;border-radius:50px;font-size:.85rem;font-weight:600;margin-bottom:20px}
+.result-badge.starter{background:rgba(34,197,94,.12);color:var(--green);border:1px solid rgba(34,197,94,.3)}
+.result-badge.growth{background:var(--blue-glow);color:var(--blue);border:1px solid rgba(59,130,246,.3)}
+.result-badge.pro{background:rgba(168,85,247,.12);color:#a855f7;border:1px solid rgba(168,85,247,.3)}
+.result-badge.enterprise{background:rgba(249,115,22,.12);color:#f97316;border:1px solid rgba(249,115,22,.3)}
+.result h2{font-size:1.8rem;font-weight:800;margin-bottom:12px}
+.result p{color:var(--text-dim);margin-bottom:8px;font-size:1.05rem;max-width:500px;margin-left:auto;margin-right:auto}
+.result-features{text-align:left;max-width:400px;margin:28px auto;display:flex;flex-direction:column;gap:10px}
+.result-feat{display:flex;gap:10px;align-items:center;font-size:.95rem}
+.result-feat .icon{color:var(--blue);font-size:1.1rem}
+.result-price{font-size:2rem;font-weight:800;margin:24px 0 8px;background:linear-gradient(135deg,var(--blue),#818cf8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.result-price-note{font-size:.85rem;color:var(--text-dim);margin-bottom:28px}
+
+.cta-btn{display:inline-block;padding:18px 48px;background:linear-gradient(135deg,var(--blue),var(--blue-dark));color:#fff;font-size:1.1rem;font-weight:700;border-radius:50px;border:none;cursor:pointer;transition:transform .2s,box-shadow .2s;box-shadow:0 0 30px rgba(59,130,246,.3);text-decoration:none}
+.cta-btn:hover{transform:translateY(-2px) scale(1.03);box-shadow:0 0 50px rgba(59,130,246,.45)}
+.cta-btn.green{background:linear-gradient(135deg,#22c55e,#16a34a);box-shadow:0 0 30px rgba(34,197,94,.3)}
+.cta-btn.green:hover{box-shadow:0 0 50px rgba(34,197,94,.45)}
+
+.alt-link{display:block;margin-top:16px;font-size:.9rem;color:var(--text-dim)}
+.alt-link a{color:var(--blue)}
+
+/* FOOTER */
+.footer{padding:32px 24px;text-align:center;border-top:1px solid var(--border);color:var(--text-dim);font-size:.85rem;margin-top:auto}
+.footer a{color:var(--blue)}
+
+@media(max-width:600px){
+  .card-inner{padding:32px 24px}
+  .card-inner h2{font-size:1.3rem}
+  .result h2{font-size:1.5rem}
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <a href="index.html">&larr; Back to main page</a>
+</div>
+
+<!-- PROGRESS BAR -->
+<div class="progress-wrap">
+  <div class="progress-bar"><div class="progress-fill" id="progress"></div></div>
+  <div class="step-label" id="step-label">Step 1 of 4</div>
+</div>
+
+<!-- QUESTION CARD -->
+<div class="card">
+  <div class="card-inner" id="card">
+    <!-- Steps injected by JS -->
+  </div>
+</div>
+
+<!-- RESULT (hidden until complete) -->
+<div class="card" id="result-wrap" style="display:none">
+  <div class="card-inner result show" id="result">
+    <!-- Injected by JS -->
+  </div>
+</div>
+
+<footer class="footer">
+  <p>&copy; 2026 El Fennir Digital Agency &mdash; <a href="https://elfennir.com" target="_blank">elfennir.com</a></p>
+</footer>
+
+<script>
+const steps = [
+  {
+    question: "What's your monthly revenue?",
+    sub: "This helps me recommend the right solution for your stage.",
+    options: ["Less than \u20AC5,000", "\u20AC5,000 \u2013 \u20AC20,000", "\u20AC20,000 \u2013 \u20AC50,000", "\u20AC50,000+"]
+  },
+  {
+    question: "How many customers per month?",
+    sub: "So I can estimate the volume your AI system needs to handle.",
+    options: ["Less than 50", "50 \u2013 200", "200 \u2013 500", "500+"]
+  },
+  {
+    question: "What's your budget for AI solutions?",
+    sub: "Be honest \u2014 I have options for every budget.",
+    options: ["\u20AC29/month", "\u20AC299 \u2013 \u20AC599 one-time", "\u20AC1,000 \u2013 \u20AC3,000", "\u20AC3,000+"]
+  },
+  {
+    question: "When do you want to start?",
+    sub: "Urgency helps me prioritize your audit.",
+    options: ["This week", "This month", "Just exploring"]
+  }
+];
+
+const answers = [];
+let currentStep = 0;
+
+function renderStep(idx) {
+  const s = steps[idx];
+  const card = document.getElementById('card');
+  card.style.opacity = 0;
+
+  setTimeout(() => {
+    card.innerHTML = `
+      <h2>${s.question}</h2>
+      <p>${s.sub}</p>
+      <div class="options">
+        ${s.options.map((o, i) => `
+          <button class="option-btn" onclick="selectOption(${i}, '${o.replace(/'/g, "\\'")}')">
+            <span class="option-dot"></span>
+            <span>${o}</span>
+          </button>
+        `).join('')}
+      </div>
+    `;
+    card.style.opacity = 1;
+  }, 250);
+
+  document.getElementById('progress').style.width = ((idx + 1) / steps.length * 100) + '%';
+  document.getElementById('step-label').textContent = `Step ${idx + 1} of ${steps.length}`;
+}
+
+function selectOption(idx, value) {
+  answers[currentStep] = { index: idx, value };
+
+  // Visual feedback
+  const btns = document.querySelectorAll('.option-btn');
+  btns.forEach(b => b.classList.remove('selected'));
+  btns[idx].classList.add('selected');
+
+  setTimeout(() => {
+    currentStep++;
+    if (currentStep < steps.length) {
+      renderStep(currentStep);
+    } else {
+      showResult();
+    }
+  }, 400);
+}
+
+function showResult() {
+  document.getElementById('card').parentElement.style.display = 'none';
+  document.querySelector('.progress-wrap').style.display = 'none';
+  document.getElementById('result-wrap').style.display = 'block';
+
+  const budgetIdx = answers[2].index; // 0=29/mo, 1=299-599, 2=1k-3k, 3=3k+
+  const lead = JSON.parse(localStorage.getItem('funnel_lead') || '{}');
+  const firstName = (lead.name || '').split(' ')[0] || 'there';
+
+  let rec;
+  if (budgetIdx === 0) {
+    rec = {
+      badge: 'starter', badgeText: 'Recommended: Autopilot',
+      title: `${firstName}, BusinessAutopilot Is Perfect for You`,
+      desc: 'An all-in-one AI website that works for your business 24/7 — for less than a coffee per day.',
+      features: ['AI-powered website', 'Built-in chatbot', 'Online booking', 'Google Maps optimized', 'Mobile-first design', 'Ready in 48 hours'],
+      price: '\u20AC29/month', priceNote: 'No setup fee. Cancel anytime.',
+      cta: 'Start Your Autopilot', ctaLink: 'https://yassinfennir.github.io/business-autopilot',
+      ctaClass: 'green'
+    };
+  } else if (budgetIdx === 1) {
+    rec = {
+      badge: 'growth', badgeText: 'Recommended: Growth Package',
+      title: `${firstName}, the Website + Chatbot Package Will Transform Your Business`,
+      desc: 'A premium AI website with an intelligent chatbot that converts visitors into paying customers.',
+      features: ['Custom AI website', 'Intelligent chatbot', 'Lead capture forms', 'WhatsApp integration', 'SEO optimized', 'Built in 48 hours'],
+      price: '\u20AC299 \u2013 \u20AC599', priceNote: 'One-time payment. Includes 1 month of support.',
+      cta: 'Book Your Free Strategy Call', ctaLink: 'https://wa.me/358466109064?text=Hi!%20I%20just%20completed%20the%20application%20for%20the%20Growth%20Package.%20Let%27s%20talk!',
+      ctaClass: ''
+    };
+  } else if (budgetIdx === 2) {
+    rec = {
+      badge: 'pro', badgeText: 'Recommended: Full AI Suite',
+      title: `${firstName}, You're Ready for the Full AI Suite`,
+      desc: 'Website, chatbot, voice agent, automations, and CRM — everything your business needs to scale.',
+      features: ['Premium AI website', 'AI chatbot + voice agent', 'n8n automation workflows', 'CRM integration', 'Multi-language support', 'Priority 48h delivery'],
+      price: '\u20AC1,000 \u2013 \u20AC3,000', priceNote: 'Custom quote based on your needs. ROI guaranteed.',
+      cta: 'Book Your Free Strategy Call', ctaLink: 'https://wa.me/358466109064?text=Hi!%20I%20completed%20the%20application%20for%20the%20Full%20AI%20Suite.%20Ready%20to%20discuss!',
+      ctaClass: ''
+    };
+  } else {
+    rec = {
+      badge: 'enterprise', badgeText: 'Recommended: Enterprise Solution',
+      title: `${firstName}, Let's Build Something Custom for Your Business`,
+      desc: 'A fully customized AI ecosystem tailored to your operations, team, and growth targets.',
+      features: ['Custom AI infrastructure', 'Dedicated voice & chat agents', 'Full business automation', 'API integrations', 'Team training & onboarding', 'Ongoing optimization & support'],
+      price: '\u20AC3,000+', priceNote: 'Custom pricing. Let\'s discuss your vision.',
+      cta: 'Book Your Free Strategy Call', ctaLink: 'https://wa.me/358466109064?text=Hi!%20I%20completed%20the%20application%20for%20the%20Enterprise%20solution.%20Let%27s%20talk!',
+      ctaClass: ''
+    };
+  }
+
+  // Store recommendation
+  localStorage.setItem('funnel_recommendation', JSON.stringify({ ...rec, answers }));
+
+  document.getElementById('result').innerHTML = `
+    <div class="result-badge ${rec.badge}">${rec.badgeText}</div>
+    <h2>${rec.title}</h2>
+    <p>${rec.desc}</p>
+    <div class="result-features">
+      ${rec.features.map(f => `<div class="result-feat"><span class="icon">&#10003;</span><span>${f}</span></div>`).join('')}
+    </div>
+    <div class="result-price">${rec.price}</div>
+    <div class="result-price-note">${rec.priceNote}</div>
+    <a href="${rec.ctaLink}" target="_blank" class="cta-btn ${rec.ctaClass}">${rec.cta}</a>
+    <div class="alt-link">
+      <a href="confirm.html">See what happens next &rarr;</a>
+    </div>
+  `;
+}
+
+// Init
+renderStep(0);
+</script>
+</body>
+</html>

@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stop Losing Customers — Get Your Free AI Audit | El Fennir</title>
+<meta name="description" content="I'll build an AI system that handles your customers 24/7 — in 48 hours. Zero risk. Free AI audit for your business.">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{--blue:#3b82f6;--blue-dark:#2563eb;--blue-glow:rgba(59,130,246,.15);--bg:#0a0a0f;--bg2:#111118;--bg3:#1a1a24;--text:#e4e4e7;--text-dim:#9ca3af;--border:#2a2a3a;--radius:12px;--max:1100px}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
+a{color:var(--blue);text-decoration:none}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:60px 24px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-40%;left:50%;transform:translateX(-50%);width:800px;height:800px;background:radial-gradient(circle,rgba(59,130,246,.12) 0%,transparent 70%);pointer-events:none}
+.hero-inner{max-width:820px;position:relative;z-index:1}
+.hero-badge{display:inline-block;padding:8px 20px;border:1px solid var(--blue);border-radius:50px;font-size:.85rem;color:var(--blue);margin-bottom:28px;background:var(--blue-glow);animation:fadeInDown .8s ease}
+.hero h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:800;line-height:1.15;margin-bottom:24px;animation:fadeInDown 1s ease}
+.hero h1 .highlight{background:linear-gradient(135deg,var(--blue),#818cf8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero p{font-size:1.2rem;color:var(--text-dim);max-width:640px;margin:0 auto 40px;animation:fadeInDown 1.2s ease}
+.hero-cta{display:inline-block;padding:18px 48px;background:linear-gradient(135deg,var(--blue),var(--blue-dark));color:#fff;font-size:1.1rem;font-weight:700;border-radius:50px;border:none;cursor:pointer;transition:transform .2s,box-shadow .2s;box-shadow:0 0 30px rgba(59,130,246,.3);animation:fadeInUp 1.4s ease}
+.hero-cta:hover{transform:translateY(-2px) scale(1.03);box-shadow:0 0 50px rgba(59,130,246,.45)}
+
+/* SOCIAL PROOF BAR */
+.proof-bar{background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:28px 24px;text-align:center}
+.proof-bar .inner{max-width:var(--max);margin:0 auto;display:flex;justify-content:center;gap:40px;flex-wrap:wrap}
+.proof-stat{display:flex;flex-direction:column;align-items:center}
+.proof-stat .num{font-size:1.8rem;font-weight:800;background:linear-gradient(135deg,var(--blue),#818cf8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.proof-stat .label{font-size:.85rem;color:var(--text-dim);margin-top:2px}
+
+/* PAIN POINTS */
+.pain{padding:100px 24px;max-width:var(--max);margin:0 auto}
+.section-label{text-align:center;font-size:.85rem;color:var(--blue);text-transform:uppercase;letter-spacing:2px;margin-bottom:12px}
+.pain h2{text-align:center;font-size:clamp(1.6rem,3.5vw,2.4rem);font-weight:800;margin-bottom:60px}
+.pain-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px}
+.pain-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:32px 28px;transition:transform .3s,border-color .3s}
+.pain-card:hover{transform:translateY(-4px);border-color:var(--blue)}
+.pain-icon{font-size:2rem;margin-bottom:16px}
+.pain-card h3{font-size:1.05rem;font-weight:700;margin-bottom:10px}
+.pain-card p{font-size:.92rem;color:var(--text-dim);line-height:1.5}
+
+/* SOLUTION */
+.solution{padding:100px 24px;background:var(--bg2);text-align:center}
+.solution .inner{max-width:700px;margin:0 auto}
+.solution h2{font-size:clamp(1.6rem,3.5vw,2.4rem);font-weight:800;margin-bottom:24px}
+.solution p{font-size:1.1rem;color:var(--text-dim);margin-bottom:40px}
+.solution-features{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;text-align:left;max-width:600px;margin:0 auto 40px}
+.solution-feat{display:flex;gap:12px;align-items:flex-start}
+.solution-feat .check{color:var(--blue);font-size:1.2rem;flex-shrink:0;margin-top:2px}
+.solution-feat span{font-size:.95rem}
+
+/* FORM */
+.form-section{padding:100px 24px;max-width:680px;margin:0 auto}
+.form-section h2{text-align:center;font-size:clamp(1.6rem,3.5vw,2.2rem);font-weight:800;margin-bottom:12px}
+.form-section .sub{text-align:center;color:var(--text-dim);margin-bottom:48px;font-size:1.05rem}
+#audit-form{display:flex;flex-direction:column;gap:20px}
+.form-group{display:flex;flex-direction:column;gap:6px}
+.form-group label{font-size:.9rem;font-weight:600;color:var(--text)}
+.form-group input,.form-group select{padding:14px 18px;background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);color:var(--text);font-size:1rem;transition:border-color .2s;outline:none;-webkit-appearance:none;appearance:none}
+.form-group select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%239ca3af' stroke-width='2' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;padding-right:40px}
+.form-group input:focus,.form-group select:focus{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-glow)}
+.form-group input::placeholder{color:#555}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.submit-btn{padding:18px;background:linear-gradient(135deg,var(--blue),var(--blue-dark));color:#fff;font-size:1.1rem;font-weight:700;border:none;border-radius:var(--radius);cursor:pointer;transition:transform .2s,box-shadow .2s;box-shadow:0 0 25px rgba(59,130,246,.25);margin-top:8px}
+.submit-btn:hover{transform:translateY(-2px);box-shadow:0 0 40px rgba(59,130,246,.4)}
+.form-note{text-align:center;font-size:.82rem;color:var(--text-dim);margin-top:12px}
+
+/* FOOTER */
+.footer{padding:40px 24px;text-align:center;border-top:1px solid var(--border);color:var(--text-dim);font-size:.85rem}
+.footer a{color:var(--blue)}
+
+/* ANIMATIONS */
+@keyframes fadeInDown{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+/* Scroll reveal */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* RESPONSIVE */
+@media(max-width:600px){
+  .form-row{grid-template-columns:1fr}
+  .proof-bar .inner{gap:24px}
+  .proof-stat .num{font-size:1.4rem}
+  .pain{padding:60px 20px}
+  .solution{padding:60px 20px}
+  .form-section{padding:60px 20px}
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">Free AI Audit for Your Business</div>
+    <h1>Is Your Business <span class="highlight">Losing Customers</span> Because You Can't Answer Fast Enough?</h1>
+    <p>I'll build an AI system that handles your customers 24/7 — in 48 hours. Zero risk. If it doesn't work, you don't pay.</p>
+    <a href="#audit-form" class="hero-cta">GET YOUR FREE AI AUDIT</a>
+  </div>
+</section>
+
+<!-- SOCIAL PROOF BAR -->
+<div class="proof-bar">
+  <div class="inner">
+    <div class="proof-stat"><span class="num">500+</span><span class="label">Projects Delivered</span></div>
+    <div class="proof-stat"><span class="num">50+</span><span class="label">Businesses Served</span></div>
+    <div class="proof-stat"><span class="num">15</span><span class="label">Countries</span></div>
+    <div class="proof-stat"><span class="num">48h</span><span class="label">Delivery Time</span></div>
+  </div>
+</div>
+
+<!-- PAIN POINTS -->
+<section class="pain reveal">
+  <div class="section-label">Sound Familiar?</div>
+  <h2>These Problems Are Costing You Money Every Day</h2>
+  <div class="pain-grid">
+    <div class="pain-card">
+      <div class="pain-icon">&#128222;</div>
+      <h3>Missed Calls = Missed Revenue</h3>
+      <p>Customers call during busy hours but nobody answers. They hang up and call your competitor instead.</p>
+    </div>
+    <div class="pain-card">
+      <div class="pain-icon">&#128173;</div>
+      <h3>Forgotten Follow-Ups</h3>
+      <p>You forget to follow up with leads and lose sales that were practically yours. Money left on the table, every week.</p>
+    </div>
+    <div class="pain-card">
+      <div class="pain-icon">&#127760;</div>
+      <h3>Invisible Online</h3>
+      <p>Your competitors have sleek websites and online booking. You're still relying on word of mouth and hoping for the best.</p>
+    </div>
+    <div class="pain-card">
+      <div class="pain-icon">&#9203;</div>
+      <h3>Drowning in Admin</h3>
+      <p>You waste hours on repetitive tasks — scheduling, answering the same questions, sending reminders manually.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTION -->
+<section class="solution reveal">
+  <div class="inner">
+    <div class="section-label">The Solution</div>
+    <h2>What If AI Could Handle All of This — <span style="color:var(--blue)">Automatically?</span></h2>
+    <p>Imagine an AI assistant that works for your business 24/7. It answers calls, books appointments, follows up with leads, and never takes a day off.</p>
+    <div class="solution-features">
+      <div class="solution-feat"><span class="check">&#10003;</span><span>AI website that converts visitors into customers</span></div>
+      <div class="solution-feat"><span class="check">&#10003;</span><span>Chatbot that answers questions instantly</span></div>
+      <div class="solution-feat"><span class="check">&#10003;</span><span>Voice agent that handles phone calls</span></div>
+      <div class="solution-feat"><span class="check">&#10003;</span><span>Automated follow-ups and reminders</span></div>
+      <div class="solution-feat"><span class="check">&#10003;</span><span>Online booking and lead capture</span></div>
+      <div class="solution-feat"><span class="check">&#10003;</span><span>Built in 48 hours, zero risk</span></div>
+    </div>
+    <a href="#audit-form" class="hero-cta" style="font-size:1rem;padding:16px 40px">GET YOUR FREE AI AUDIT</a>
+  </div>
+</section>
+
+<!-- FORM -->
+<section class="form-section" id="form-section">
+  <h2>Get Your Free AI Audit</h2>
+  <p class="sub">Fill this in — it takes 30 seconds. I'll personally review your business and show you exactly how AI can help.</p>
+
+  <form id="audit-form" onsubmit="return handleSubmit(event)">
+    <div class="form-row">
+      <div class="form-group">
+        <label for="business">Business Name *</label>
+        <input type="text" id="business" name="business" placeholder="e.g. Mario's Pizzeria" required>
+      </div>
+      <div class="form-group">
+        <label for="name">Your Name *</label>
+        <input type="text" id="name" name="name" placeholder="e.g. Mario Rossi" required>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="email">Email *</label>
+        <input type="email" id="email" name="email" placeholder="mario@business.com" required>
+      </div>
+      <div class="form-group">
+        <label for="phone">Phone / WhatsApp *</label>
+        <input type="tel" id="phone" name="phone" placeholder="+358 40 123 4567" required>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="type">Business Type *</label>
+      <select id="type" name="type" required>
+        <option value="" disabled selected>Select your industry</option>
+        <option value="Restaurant">Restaurant / Cafe</option>
+        <option value="Salon">Hair Salon / Beauty</option>
+        <option value="Auto">Auto Repair / Detailing</option>
+        <option value="Dental">Dental / Medical</option>
+        <option value="Real Estate">Real Estate</option>
+        <option value="Fitness">Fitness / Gym / PT</option>
+        <option value="Cleaning">Cleaning Services</option>
+        <option value="Pet Services">Pet Services / Vet</option>
+        <option value="Other">Other</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="challenge">Your Biggest Challenge *</label>
+      <select id="challenge" name="challenge" required>
+        <option value="" disabled selected>What's holding your business back?</option>
+        <option value="Missing calls">Customers call but nobody answers</option>
+        <option value="No website">I need a better website</option>
+        <option value="Need more customers">I need more customers</option>
+        <option value="Too much admin">I waste too much time on admin</option>
+        <option value="Want automation">I want to automate my business</option>
+        <option value="All of the above">All of the above</option>
+      </select>
+    </div>
+
+    <button type="submit" class="submit-btn">GET MY FREE AI AUDIT &rarr;</button>
+    <p class="form-note">100% free. No spam. I'll personally review your business within 2 hours.</p>
+  </form>
+
+  <!-- WhatsApp backup -->
+  <div id="wa-backup" style="display:none;text-align:center;margin-top:32px;padding:28px;background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius)">
+    <p style="margin-bottom:16px;font-weight:600">Form submitted! You can also reach me directly:</p>
+    <a id="wa-link" href="https://wa.me/358466109064" target="_blank" style="display:inline-block;padding:14px 36px;background:#25D366;color:#fff;font-weight:700;border-radius:50px;font-size:1rem">Message Me on WhatsApp</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <p>&copy; 2026 El Fennir Digital Agency &mdash; <a href="https://elfennir.com" target="_blank">elfennir.com</a></p>
+</footer>
+
+<script>
+// Scroll reveal
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }});
+}, { threshold: 0.15 });
+reveals.forEach(el => observer.observe(el));
+
+// Form handler
+function handleSubmit(e) {
+  e.preventDefault();
+  const f = e.target;
+  const data = {
+    business: f.business.value,
+    name: f.name.value,
+    email: f.email.value,
+    phone: f.phone.value,
+    type: f.type.value,
+    challenge: f.challenge.value
+  };
+
+  // Build mailto
+  const subject = encodeURIComponent('Free AI Audit Request — ' + data.business);
+  const body = encodeURIComponent(
+    'NEW AI AUDIT REQUEST\n' +
+    '====================\n\n' +
+    'Business: ' + data.business + '\n' +
+    'Name: ' + data.name + '\n' +
+    'Email: ' + data.email + '\n' +
+    'Phone: ' + data.phone + '\n' +
+    'Type: ' + data.type + '\n' +
+    'Challenge: ' + data.challenge + '\n\n' +
+    'Submitted: ' + new Date().toLocaleString()
+  );
+
+  // Open mailto
+  window.location.href = 'mailto:yassinfennir@gmail.com?subject=' + subject + '&body=' + body;
+
+  // Store data for next page
+  localStorage.setItem('funnel_lead', JSON.stringify(data));
+
+  // Show WhatsApp backup
+  const waMsg = encodeURIComponent(
+    'Hi! I just submitted the AI Audit form.\n\n' +
+    'Business: ' + data.business + '\n' +
+    'Name: ' + data.name + '\n' +
+    'Challenge: ' + data.challenge
+  );
+  document.getElementById('wa-link').href = 'https://wa.me/358466109064?text=' + waMsg;
+  document.getElementById('wa-backup').style.display = 'block';
+
+  // Redirect to apply page after short delay
+  setTimeout(() => { window.location.href = 'apply.html'; }, 1500);
+
+  return false;
+}
+</script>
+</body>
+</html>
